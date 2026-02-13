@@ -1,12 +1,25 @@
+require("dotenv").config();
 const express = require("express");
+const cors = require("cors");
+const connectDB = require("./config/db");
+const tutorialRoutes = require("./routes/tutorialRoutes");
+const authRoutes = require("./routes/authRoutes");
+
 const app = express();
 
+connectDB();
+
+app.use(cors());
 app.use(express.json());
 
-app.get("/",(req, res) => {
-    res.send("Backend Running :)");
+app.use("/api/tutorials", tutorialRoutes);
+app.use("/api/auth", authRoutes);
+
+app.get("/", (req, res) => {
+    res.json({ message: "GoDIY Backend Running" });
 });
 
-app.listen(5000, () => {
-    console.log("Server Running On Port 5000");
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
 });
